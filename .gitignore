@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Databases (generated at runtime)
+*.db
+*.sqlite3
+
+# Secrets / local config
+.env
+secret_key.txt
+
+# Logs
+*.log
+
+# OS
+.DS_Store
