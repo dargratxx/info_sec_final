@@ -86,7 +86,7 @@ def audit(conn, user_id, action, detail=""):
 
 def apply_security_headers(response):
     response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
-    response.headers["Content-Security-Policy"] = "default-src 'self'" #защита от XSS
+    response.headers["Content-Security-Policy"] = "default-src 'self'; style-src 'self' 'unsafe-inline'" #защита от XSS
     response.headers["X-Frame-Options"] = "DENY" #предотвращает кликджекинг
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "no-referrer"
