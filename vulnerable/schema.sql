@@ -4,7 +4,7 @@ DROP TABLE IF EXISTS accounts;
 CREATE TABLE users (
     id       INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
-    password TEXT NOT NULL          # пароль хранится как обычный текст
+    password TEXT NOT NULL          -- пароль хранится как обычный текст
 );
 
 CREATE TABLE accounts (
