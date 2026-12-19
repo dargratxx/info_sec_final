@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureBank — Login</title>
+  <style>
+    body { font-family: system-ui; max-width: 420px; margin: 40px auto; }
+    .flash { color: #b00; }
+    label { display: block; margin-bottom: 14px; }
+    input { display: block; margin-top: 4px; width: 100%; }
+    button { margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>SecureBank Login</h1>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}{% for m in messages %}<p class="flash">{{ m }}</p>{% endfor %}{% endif %}
+  {% endwith %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username
+      <input name="username" autocomplete="username">
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="current-password">
+    </label>
+    <button type="submit">Log in</button>
+  </form>
+</body>
+</html>
